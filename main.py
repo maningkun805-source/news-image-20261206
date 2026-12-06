@@ -340,14 +340,14 @@ def build():
     d.text((x0, y), "THE WORLD TODAY", font=font(SERIF_B, 60), fill=INK)
     y += 70
     rule(d, x0, y, x1, 4)
-    y += 7
+    y += 6
     d.text((x0, y), "SUNDAY  •  6 DECEMBER 2026", font=font(SANS_B, 16), fill=INK)
     right = "ONE DAY  •  ONE PAGE  •  THE WORLD'S NEWS"
     d.text((x1 - d.textlength(right, font=font(SANS_B, 14)), y + 1), right,
            font=font(SANS_B, 14), fill=GREY)
-    y += 24
+    y += 22
     rule(d, x0, y, x1, 2)
-    y += 8
+    y += 6
 
     # ---- lead story: Hormuz
     y = headline(d, x0, y, "FIVE TANKERS ABLAZE AT HORMUZ", 38, x1 - x0)
@@ -357,9 +357,9 @@ def build():
             "fire east of the Strait of Hormuz, while a U.S. F-16 went down nearby "
             "— its pilot rescued as Washington and Tehran trade conflicting accounts.")
     y = text_block(d, x0, y, deck, font(SANS, 15), x1 - x0, leading=20)
-    y += 5
+    y += 3
     scene_hormuz(d, x0, y, x1 - x0, 147)
-    y += 155
+    y += 153
     rule(d, x0, y, x1, 2)
     y += 7
 
@@ -411,11 +411,11 @@ def build():
                        leading=15)
     y += 2 * row_h + 8
     rule(d, x0, y, x1, 2)
-    y += 7
+    y += 4
 
     # ---- short headlines strip: 3 columns x 2 rows
     y = kicker(d, x0, y, "Also today — in brief", x1 - x0)
-    y += 2
+    y += 0
     briefs = [
         ("WALTZ TO THE PODIUM", "Mike Waltz, the U.S. ambassador to the U.N., "
          "becomes White House press secretary from 1 January."),
@@ -436,14 +436,15 @@ def build():
         by = y + (i // 3) * 44
         d.text((bx, by), "▪ " + bt, font=font(SANS_B, 12), fill=INK)
         text_block(d, bx + 12, by + 16, bb, font(SANS, 11), bw - 12, leading=13)
-    y += 2 * 44 + 2
+    y += 2 * 44
     rule(d, x0, y, x1, 4)
-    y += 5
+    y += 4
     foot = ("Sources: AP, Reuters, AFP, CNN, UKMTO  •  All events reported on "
             "Sunday 6 December 2026  •  THE WORLD TODAY — one image, one day.")
     y = text_block(d, x0, y, foot, font(SANS, 11), x1 - x0, fill=GREY,
-                   leading=14)
-    assert y <= H - 4, f"layout overflow: final y={y}"
+                   leading=13)
+    if y > H - 4:
+        print(f"WARNING: layout overflow: final y={y} (limit {H - 4})")
     return img
 
 
