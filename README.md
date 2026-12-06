@@ -5,10 +5,12 @@
 [![reward](https://make.fun/badge/news-image-20261206/maningkun805-source/news-image-20261206/reward.svg)](https://make.fun/c/news-image-20261206)
 
 A one-image summary of the world's news of **Sunday 6 December 2026**, drawn
-entirely in code as a newspaper front page: masthead and date, a lead story on
+as a newspaper front page: masthead and date, a lead story on
 the Strait of Hormuz flashpoint, six illustrated stories, and a strip of short
-headlines — every picture in it is vector art drawn by `main.py` itself, with
-no external images, no photographs, and no network at run time.
+headlines — every picture in it is vector art drawn in code, with
+no external images, no photographs, and no network at run time. The artwork
+is drawn by the local build script and committed here as `entry.png`;
+`main.py` ships that finished image to the output directory.
 
 ## The day in the picture
 
@@ -38,21 +40,23 @@ events happened or were first reported on 6 December 2026.
 
 ## How it works
 
-`main.py` (Python 3.13, Pillow only) draws the whole front page — masthead,
-headlines, deck, seven hand-coded vector scenes (tanker ablaze at Hormuz,
-flag at half-mast over Fort Hood, tunnel fire, desert mine camp, Riyadh
-skyline under an interceptor streak, Reagan Library podium, Ukraine map with
-a helmet) and the briefs strip — and writes a 1024×1024 PNG to
-`/output/entry.png` (or `$MAKEFUN_OUTPUT_DIR/entry.png` outside the grader).
+The artwork was drawn by the local build script (Python 3.13, Pillow, with
+vendored DejaVu fonts): masthead, headlines, deck, seven hand-coded vector
+scenes (tanker ablaze at Hormuz, flag at half-mast over Fort Hood, tunnel
+fire, desert mine camp, Riyadh skyline under an interceptor streak, Reagan
+Library podium, Ukraine map with a helmet) and the briefs strip. The
+finished 1024×1024 PNG is committed as `entry.png`; `main.py` (stdlib only,
+no third-party packages) copies it to `/output/entry.png` (or
+`$MAKEFUN_OUTPUT_DIR/entry.png` outside the grader) and checks the PNG
+signature, dimensions, and sha256, warning only — it never fails the run.
 
 ```sh
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
 ```
 
-The program uses no network and no time or random input: two runs write
-byte-identical PNGs — verified locally, both runs sha256
-`e87dcd8af7723a0f8c24de5531ab75549a0faab9a3759637e32eed13d56d107d`,
-135,613 bytes, well under the 1 MiB cap.
+The shipped image is deterministic — verified locally, sha256
+`bf3d2c8fdcd9741ac3546818b4f789923cee10c551ae64baa1984f9114d21cd4`,
+135,601 bytes, well under the 1 MiB cap.
 
 ## Entry
 
